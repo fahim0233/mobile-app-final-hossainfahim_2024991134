@@ -11,6 +11,7 @@ class AboutScreen extends StatelessWidget {
         title: const Text('About Recipe Explorer'),
         backgroundColor: Colors.orange,
       ),
+
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -18,12 +19,9 @@ class AboutScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const CircleAvatar(
-                radius: 55,
-                backgroundColor: Colors.orange,
-                child: Icon(
-                  Icons.restaurant_menu,
-                  size: 60,
-                  color: Colors.white,
+                radius: 65,
+                backgroundImage: AssetImage(
+                  'assets/fahim_photo.jpeg',
                 ),
               ),
 
@@ -53,46 +51,37 @@ class AboutScreen extends StatelessWidget {
               const Divider(),
 
               const ListTile(
-                leading: Icon(
-                  Icons.person,
-                  color: Colors.orange,
-                ),
+                leading: Icon(Icons.person, color: Colors.orange),
                 title: Text('Developer'),
                 subtitle: Text('Hossain Fahim'),
               ),
 
               const ListTile(
-                leading: Icon(
-                  Icons.school,
-                  color: Colors.orange,
-                ),
+                leading: Icon(Icons.badge, color: Colors.orange),
+                title: Text('Student ID'),
+                subtitle: Text('2024991134'),
+              ),
+
+              const ListTile(
+                leading: Icon(Icons.school, color: Colors.orange),
                 title: Text('Course'),
                 subtitle: Text('Mobile App Design'),
               ),
 
               const ListTile(
-                leading: Icon(
-                  Icons.code,
-                  color: Colors.orange,
-                ),
+                leading: Icon(Icons.code, color: Colors.orange),
                 title: Text('Developed with'),
                 subtitle: Text('Flutter and Dart'),
               ),
 
               const ListTile(
-                leading: Icon(
-                  Icons.storage,
-                  color: Colors.orange,
-                ),
+                leading: Icon(Icons.storage, color: Colors.orange),
                 title: Text('Recipe Database'),
                 subtitle: Text('TheMealDB API'),
               ),
 
               const ListTile(
-                leading: Icon(
-                  Icons.info_outline,
-                  color: Colors.orange,
-                ),
+                leading: Icon(Icons.info_outline, color: Colors.orange),
                 title: Text('Version'),
                 subtitle: Text('1.0.0'),
               ),
