@@ -18,6 +18,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   List<Meal> meals = [];
   bool loading = false;
+  bool searched = false;
   String error = '';
 
   Future<void> searchMeals(String name) async {
@@ -25,6 +26,7 @@ class _SearchScreenState extends State<SearchScreen> {
       setState(() {
         meals = [];
         error = '';
+        searched = false;
       });
       return;
     }
@@ -32,6 +34,7 @@ class _SearchScreenState extends State<SearchScreen> {
     setState(() {
       loading = true;
       error = '';
+      searched = true;
     });
 
     try {
@@ -66,6 +69,7 @@ class _SearchScreenState extends State<SearchScreen> {
         title: const Text('Search Recipes'),
         backgroundColor: Colors.orange,
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -80,9 +84,11 @@ class _SearchScreenState extends State<SearchScreen> {
                   icon: const Icon(Icons.clear),
                   onPressed: () {
                     controller.clear();
+
                     setState(() {
                       meals = [];
                       error = '';
+                      searched = false;
                     });
                   },
                 ),
@@ -91,17 +97,25 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
               ),
             ),
+
             const SizedBox(height: 15),
+
             Expanded(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(),
                     )
                   : error.isNotEmpty
-                      ? Center(child: Text(error))
+                      ? Center(
+                          child: Text(error),
+                        )
                       : meals.isEmpty
-                          ? const Center(
-                              child: Text('Search for a recipe.'),
+                          ? Center(
+                              child: Text(
+                                searched
+                                    ? 'No recipes found. Try another name.'
+                                    : 'Search for a recipe.',
+                              ),
                             )
                           : ListView.builder(
                               itemCount: meals.length,
@@ -117,6 +131,13 @@ class _SearchScreenState extends State<SearchScreen> {
                                       width: 75,
                                       height: 75,
                                       fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        return const Icon(
+                                          Icons.restaurant,
+                                          size: 40,
+                                        );
+                                      },
                                     ),
                                     title: Text(
                                       meal.name,
