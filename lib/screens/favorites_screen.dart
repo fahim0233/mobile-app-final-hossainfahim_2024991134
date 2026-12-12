@@ -25,6 +25,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   Future<void> loadFavorites() async {
+    setState(() {
+      loading = true;
+    });
+
     final result = await storage.loadFavorites();
 
     if (!mounted) return;
@@ -49,7 +53,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       appBar: AppBar(
         title: const Text('Favorite Recipes'),
         backgroundColor: Colors.orange,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: loading ? null : loadFavorites,
+          ),
+        ],
       ),
+
       body: loading
           ? const Center(
               child: CircularProgressIndicator(),
@@ -67,18 +78,27 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     return Card(
                       child: ListTile(
                         contentPadding: const EdgeInsets.all(10),
+
                         leading: Image.network(
                           meal.image,
                           width: 75,
                           height: 75,
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Icon(
+                              Icons.restaurant,
+                              size: 40,
+                            );
+                          },
                         ),
+
                         title: Text(
                           meal.name,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+
                         trailing: IconButton(
                           icon: const Icon(
                             Icons.favorite,
@@ -88,12 +108,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             removeFavorite(meal);
                           },
                         ),
+
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  RecipeDetailsScreen(
+                              builder: (context) => RecipeDetailsScreen(
                                 mealId: meal.id,
                               ),
                             ),
