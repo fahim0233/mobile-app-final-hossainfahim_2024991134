@@ -18,4 +18,14 @@ void main() {
     expect(category.image, 'https://example.com/beef.jpg');
     expect(category.description, 'Beef recipes');
   });
+  test('Category should handle missing fields', () {
+  final json = <String, dynamic>{};
+
+  final category = Category.fromJson(json);
+
+  expect(category.id, '');
+  expect(category.name, '');
+  expect(category.image, '');
+  expect(category.description, '');
+});
 }
