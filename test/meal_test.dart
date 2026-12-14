@@ -22,4 +22,20 @@ void main() {
     expect(meal.area, 'Japanese');
     expect(meal.ingredients.length, 1);
   });
+  test('Meal should handle missing optional fields', () {
+    final json = {
+      'idMeal': '12345',
+      'strMeal': 'Chicken Curry',
+    };
+
+    final meal = Meal.fromJson(json);
+
+    expect(meal.id, '12345');
+    expect(meal.name, 'Chicken Curry');
+    expect(meal.image, '');
+    expect(meal.category, '');
+    expect(meal.area, '');
+    expect(meal.instructions, '');
+    expect(meal.ingredients, isEmpty);
+  });
 }
