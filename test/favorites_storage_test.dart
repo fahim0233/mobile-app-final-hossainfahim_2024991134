@@ -38,4 +38,11 @@ void main() {
 
     expect(favorites, isEmpty);
   });
+  test('Empty favorites should be saved correctly', () async {
+  await storage.saveFavorites([]);
+
+  final favorites = await storage.loadFavorites();
+
+  expect(favorites, isEmpty);
+});
 }
