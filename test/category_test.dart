@@ -28,4 +28,15 @@ void main() {
   expect(category.image, '');
   expect(category.description, '');
 });
+test('Category should convert numeric values to strings', () {
+  final json = <String, dynamic>{
+    'idCategory': 1,
+    'strCategory': 'Beef',
+  };
+
+  final category = Category.fromJson(json);
+
+  expect(category.id, '1');
+  expect(category.name, 'Beef');
+});
 }
