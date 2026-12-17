@@ -57,9 +57,13 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text(
           'Recipe Explorer',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
         ),
-        backgroundColor: Colors.orange,
+        backgroundColor: Colors.deepOrange,
+        foregroundColor: Colors.white,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -81,7 +85,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
       body: loading
           ? const Center(
-              child: CircularProgressIndicator(),
+              child: CircularProgressIndicator(
+                color: Colors.deepOrange,
+              ),
             )
           : error.isNotEmpty
               ? Center(
@@ -94,6 +100,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       const SizedBox(height: 10),
                       ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.deepOrange,
+                          foregroundColor: Colors.white,
+                        ),
                         onPressed: loadCategories,
                         child: const Text('Retry'),
                       ),
@@ -143,6 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     );
                                   },
                                   child: Card(
+                                    color: Colors.deepOrange.shade50,
                                     child: Column(
                                       children: [
                                         Expanded(
@@ -155,6 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               return const Icon(
                                                 Icons.restaurant,
                                                 size: 60,
+                                                color: Colors.deepOrange,
                                               );
                                             },
                                           ),

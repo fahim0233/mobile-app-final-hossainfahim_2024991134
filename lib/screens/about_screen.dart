@@ -9,7 +9,7 @@ class AboutScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('About Recipe Explorer'),
-        backgroundColor: Colors.orange,
+        backgroundColor: Colors.deepOrange,
       ),
 
       body: Center(

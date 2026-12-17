@@ -64,7 +64,7 @@ class _CategoryMealsScreenState extends State<CategoryMealsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.category.name),
-        backgroundColor: Colors.orange,
+        backgroundColor: Colors.deepOrange,
       ),
 
       body: loading
